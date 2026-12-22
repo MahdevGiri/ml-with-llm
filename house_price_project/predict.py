@@ -1,10 +1,13 @@
 from pathlib import Path
-
 import joblib
 import pandas as pd
 
-# Load the trained house price model
-model = joblib.load(Path(__file__).with_name("house_price_model.joblib"))
+# Define the path to the trained house price model
+# here Path(__file__).resolve().parent gives the folder containing this script
+MODEL_PATH = Path(__file__).resolve().parent / "house_price_model.joblib"
+
+# Load the trained model once
+model = joblib.load(MODEL_PATH)
 
 
 def predict_house_price(living_area, bedrooms, bathrooms, year_built, zipcode):
@@ -24,7 +27,9 @@ def predict_house_price(living_area, bedrooms, bathrooms, year_built, zipcode):
     return round(float(prediction[0]), 2)
 
 
-# Example usage of the predict_house_price function
+# Test the prediction function when running this file directly
+# here __name__ == "__main__" ensures this code runs only when the script is executed directly
+# this code will not run if the script is imported as a module
 if __name__ == "__main__":
     price = predict_house_price(
         living_area=2200,
