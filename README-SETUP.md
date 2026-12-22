@@ -78,5 +78,3 @@ print("All packages installed successfully")
 ## Remember what to commit
 
 Keep `.python-version`, `pyproject.toml`, `uv.lock`, the notebook, both READMEs, and `.gitignore` in Git. Leave `.venv` and `.env` out of Git.
-
-The current repository declares a package build in `pyproject.toml` but lacks `src/ml_with_llm`. The basic initialization above recreates the notebook workflow. It won't reproduce that packaging configuration.

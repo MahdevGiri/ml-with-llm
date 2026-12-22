@@ -1,6 +1,6 @@
 ﻿# ML with LLM
 
-This Python 3.13 project currently contains a [starter notebook](src/main.ipynb) that prints `Hello, World!`. Follow these steps to run it locally.
+Train and compare three regression models for Austin house prices in Python 3.13, then use the saved random forest to estimate a home's price.
 
 ## Install the tools
 
@@ -37,21 +37,30 @@ uv sync --locked --no-install-project --inexact
 uv pip install ipykernel
 ```
 
-uv downloads Python 3.13 if needed and creates `.venv` using the dependencies in `uv.lock`. The first command skips building the Python package because its source directory is missing. The second installs the Jupyter kernel locally.
+uv downloads Python 3.13 if needed and creates `.venv` using the dependencies in `uv.lock`. The second installs the Jupyter kernel locally.
 
 After pulling updates, repeat the first command. The `--inexact` option keeps the kernel installed.
 
-## Run the notebook
+### Add a missing library
 
-Open `src/main.ipynb`. Click **Select Kernel** in the upper right. Choose **Select Another Kernel** if prompted, then **Python Environments…**. Select the project's **.venv (Python 3.13.x)**. It may be marked **Recommended**. On Windows, the path should end in `.venv\Scripts\python.exe`. On macOS and Linux, look for `.venv/bin/python`.
+If a library is missing, run `uv add` with its package name from the project root. For example, to install Gradio, run the following command.
 
-Click **Run All**. The first cell should display `Hello, World!`.
+```cmd
+uv add gradio
+```
 
-To check all five packages, run this in a new notebook cell.
+## Train the model
 
-```python
-import numpy, pandas, matplotlib, sklearn, openai
-print("All packages installed successfully")
+Download and extract the [Austin housing dataset](https://www.kaggle.com/datasets/ericpierce/austinhousingprices). Create the `house_price_project/data/` folder and place `austinHousingData.csv` inside it.
+
+Open [train_model.ipynb](house_price_project/train_model.ipynb) in VS Code and select the project's `.venv` kernel. Run all cells with `house_price_project/` as the notebook working directory. The notebook compares three models and saves the random forest as `house_price_model.joblib` in that directory. Git ignores both the dataset and the trained model.
+
+## Run an example prediction
+
+After training, run this command from the repository root.
+
+```cmd
+uv run --locked python house_price_project/predict.py
 ```
 
 For the original project creation steps, see [README-SETUP.md](README-SETUP.md).
